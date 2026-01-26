@@ -131,6 +131,18 @@ $mp->add_arg(
     default => []
 );
 
+$mp->add_arg(
+    spec    => 'snmp-timeout=i',
+    help    => 'SNMP timeout in seconds (Default: 5)',
+    default => 5,
+);
+
+$mp->add_arg(
+    spec    => 'snmp-retries=i',
+    help    => 'SNMP retries (Default: 1)',
+    default => 1,
+);
+
 
 $mp->getopts;
 
@@ -161,6 +173,8 @@ sub parse_args
     %session_opts = (
         -hostname   => $mp->opts->hostname,
         -version    => $mp->opts->get('snmp-version'),
+        -timeout    => $mp->opts->get('snmp-timeout'),
+        -retries    => $mp->opts->get('snmp-retries'),
     );
 
     $session_opts{'-community'} = $mp->opts->community if (defined $mp->opts->community && $snmp_version =~ /[12]/);
